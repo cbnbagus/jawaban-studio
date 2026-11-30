@@ -1,4 +1,4 @@
-# Memasang Devotional Studio online
+# Memasang Jawaban Studio online
 
 Setelah ini kamu cukup membuka **https://ID-PROJECT-KAMU.web.app** dari laptop atau HP. Tidak perlu VS Code, `npm run dev`, atau laptop menyala. Video dibuat di server Google.
 
@@ -48,15 +48,15 @@ Kalau ada langkah yang gagal, script berhenti dan menulis **GAGAL di langkah: �
 
 - Buka alamat `.web.app` itu dan login dengan Google. Simpan alamatnya di bookmark atau di layar utama HP.
 - Di pojok kanan atas akan tertulis **Worker siap**. Kalau worker sedang "tidur", tunggu beberapa detik saja; server Google membangunkannya otomatis.
-- Klik **Proses 7 hari berikutnya**, lalu tutup browser kalau mau. Pekerjaan tetap berjalan di server dan dikerjakan satu per satu.
+- Klik **Tambah artikel** → **Simpan & buat video**, lalu tutup browser kalau mau. Pekerjaan tetap berjalan di server dan dikerjakan satu per satu.
 - **Mulai Studio.bat** dan `npm run dev` tidak dipakai lagi. Masih boleh dipakai untuk mencoba sesuatu di laptop.
 
 ## Kalau ada update kode dari Claude
 
-Salin file update-nya ke folder proyek, lalu jalankan lagi langkah 4. Script yang sama memasang versi terbaru; login biasanya tidak diminta lagi.
+Claude mengirim update langsung ke GitHub (`cbnbagus/jawaban-studio`). Di folder proyek jalankan `git pull`, lalu jalankan lagi langkah 4. Script yang sama memasang versi terbaru; login biasanya tidak diminta lagi.
 
 ## Biaya
 
 - Server Google hanya ditagih **saat sedang membuat video**, dan tidak ditagih saat diam.
-- Untuk 1 video per hari, perkiraan kasarnya beberapa dolar per bulan. Antrean dan hosting dashboard umumnya masuk kuota gratis.
+- Server Jawaban memakai 8 CPU supaya video panjang cepat jadi. Untuk 1 video per hari, perkiraan kasarnya beberapa dolar sampai belasan dolar per bulan. Antrean dan hosting dashboard umumnya masuk kuota gratis.
 - Pasang **budget alert** di Google Cloud Console → Billing → Budgets & alerts (misalnya $10/bulan) supaya ada peringatan kalau ada yang tidak biasa.

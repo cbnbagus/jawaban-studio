@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 import { callWorker } from "../api";
 import { db } from "../firebase";
 import { Episode, STATUS } from "../types";
-import { BulkThumbs } from "./BulkThumbs";
-import { ImportPanel } from "./ImportPanel";
+import { AddArticle } from "./AddArticle";
 
 export const formatDate = (iso: string) =>
   iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "—";
@@ -16,8 +15,7 @@ export const StatusChip: React.FC<{ ep: Episode }> = ({ ep }) => {
 
 export const Episodes: React.FC = () => {
   const [episodes, setEpisodes] = useState<Episode[] | null>(null);
-  const [showImport, setShowImport] = useState(false);
-  const [showThumbs, setShowThumbs] = useState(false);
+  const [showAdd, setShowAdd] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -35,7 +33,7 @@ export const Episodes: React.FC = () => {
     setErr(null);
     try {
       const r = await callWorker("/api/process-next", { count: 7 });
-      setMsg(r.queued ? `${r.queued} hari masuk antrean.` : "Tidak ada hari yang belum diproses atau gagal.");
+      setMsg(r.queued ? `${r.queued} artikel masuk antrean.` : "Tidak ada artikel yang belum diproses atau gagal.");
     } catch (e) {
       setErr((e as Error).message);
     }
@@ -47,27 +45,23 @@ export const Episodes: React.FC = () => {
     <div className="page">
       <div className="row between">
         <div>
-          <h1>Episode</h1>
+          <h1>Renungan</h1>
           <div className="muted small">
-            {episodes ? `${episodes.length} hari` : "…"}
+            {episodes ? `${episodes.length} artikel` : "…"}
             {Object.entries(counts).map(([k, n]) => ` · ${STATUS[k as keyof typeof STATUS]?.label ?? k}: ${n}`)}
           </div>
         </div>
         <div className="row gap">
-          <button onClick={() => setShowImport((v) => !v)}>{showImport ? "Tutup import" : "Import tabel 40 hari"}</button>
-          {episodes && episodes.length > 0 && (
-            <button onClick={() => setShowThumbs((v) => !v)}>{showThumbs ? "Tutup upload" : "Upload thumbnail sekaligus"}</button>
-          )}
-          <button className="primary" onClick={processNext}>Proses 7 hari berikutnya</button>
+          <button className={showAdd ? "" : "primary"} onClick={() => setShowAdd((v) => !v)}>{showAdd ? "Tutup" : "Tambah artikel"}</button>
+          <button onClick={processNext} title="Proses artikel yang belum jadi video atau yang gagal">Proses yang belum selesai</button>
         </div>
       </div>
       {msg && <div className="note">{msg}</div>}
       {err && <div className="note red">{err}</div>}
-      {showImport && <ImportPanel existing={episodes ?? []} onDone={() => setShowImport(false)} />}
-      {showThumbs && episodes && <BulkThumbs episodes={episodes} onDone={() => setShowThumbs(false)} />}
+      {showAdd && episodes && <AddArticle episodes={episodes} onDone={() => setShowAdd(false)} />}
 
-      {episodes && episodes.length === 0 && !showImport && (
-        <div className="card empty">Belum ada episode. Klik <b>Import tabel 40 hari</b> untuk mulai.</div>
+      {episodes && episodes.length === 0 && !showAdd && (
+        <div className="card empty">Belum ada artikel. Klik <b>Tambah artikel</b> untuk mulai.</div>
       )}
 
       {episodes && episodes.length > 0 && (

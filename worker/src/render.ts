@@ -46,7 +46,7 @@ export const renderVideo = async (job: unknown, out: string, onProgress?: (p: nu
 };
 
 export const renderThumbnail = async (
-  props: { image: string; title: string; verseRef: string; brand: string },
+  props: { image: string; title: string; verseRef: string; brand: string; logo?: string | null },
   out: string,
 ) => {
   const url = await getServeUrl();
@@ -70,7 +70,7 @@ export const renderThumbnail = async (
   return out;
 };
 
-// Any picture (WEBP, PNG, …) → a 1080x1920 JPG, unchanged otherwise.
+// Any picture (WEBP, PNG, …) → a 1280x720 JPG, unchanged otherwise.
 export const renderPicture = async (image: string, out: string) => {
   const url = await getServeUrl();
   const inputProps = { image };

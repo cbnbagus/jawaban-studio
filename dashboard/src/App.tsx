@@ -5,8 +5,9 @@ import { auth, googleProvider } from "./firebase";
 import { EpisodeDetail } from "./pages/EpisodeDetail";
 import { Episodes } from "./pages/Episodes";
 import { Music } from "./pages/Music";
+import { Settings } from "./pages/Settings";
 
-// Tiny hash router: #/ (episodes), #/episode/<id>, #/music
+// Tiny hash router: #/ (articles), #/episode/<id>, #/music, #/settings
 const useRoute = () => {
   const [hash, setHash] = useState(window.location.hash || "#/");
   useEffect(() => {
@@ -57,7 +58,7 @@ export const App: React.FC = () => {
     return (
       <div className="center">
         <div className="login card">
-          <div className="brand big">3 Minutes With God</div>
+          <div className="brand big">Jawaban</div>
           <div className="muted">Devotional Studio</div>
           <button className="primary" onClick={() => signInWithPopup(auth, googleProvider)}>
             Masuk dengan Google
@@ -70,10 +71,11 @@ export const App: React.FC = () => {
   return (
     <div>
       <header className="topbar">
-        <div className="brand">3 Minutes With God · Studio</div>
+        <div className="brand">Jawaban · Studio</div>
         <nav>
-          <a href="#/" className={route === "/" ? "active" : ""}>Episode</a>
+          <a href="#/" className={route === "/" ? "active" : ""}>Renungan</a>
           <a href="#/music" className={route === "/music" ? "active" : ""}>Musik</a>
+          <a href="#/settings" className={route === "/settings" ? "active" : ""}>Pengaturan</a>
         </nav>
         <div className="right">
           <WorkerStatus />
@@ -82,7 +84,15 @@ export const App: React.FC = () => {
         </div>
       </header>
       <main>
-        {episodeMatch ? <EpisodeDetail id={decodeURIComponent(episodeMatch[1])} /> : route === "/music" ? <Music /> : <Episodes />}
+        {episodeMatch ? (
+          <EpisodeDetail id={decodeURIComponent(episodeMatch[1])} />
+        ) : route === "/music" ? (
+          <Music />
+        ) : route === "/settings" ? (
+          <Settings />
+        ) : (
+          <Episodes />
+        )}
       </main>
     </div>
   );

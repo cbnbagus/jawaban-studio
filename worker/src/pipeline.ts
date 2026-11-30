@@ -6,8 +6,8 @@ import { channel, env, WORK_DIR } from "./config.js";
 import { db, download, isJpegFile, now, setDownloadName, uploadFile } from "./firebase.js";
 import { fileBase } from "./names.js";
 import { renderPicture, renderThumbnail, renderVideo } from "./render.js";
-import { bestFile, footageQueries, generateImage, PexelsVideo, searchPexels, textToSpeech } from "./services.js";
-import { keywordQueries } from "./footage.js";
+import { bestFile, footageQueries, generateImage, PexelsVideo, searchPexels, searchPexelsPhotos, textToSpeech } from "./services.js";
+import { keywordQueries, thumbQueries } from "./footage.js";
 import { findVerse, splitScenes, Word } from "./words.js";
 
 export type Scene = {
@@ -159,20 +159,58 @@ export const replaceScene = async (id: string, index: number, query?: string) =>
 
 /* ---------- 3. Thumbnail ---------- */
 
+// The logo uploaded in the dashboard's Pengaturan (null if none yet).
+const logoUrl = async () => ((await db.collection("meta").doc("brand").get()).data()?.logoUrl as string | undefined) ?? null;
+
+// Download the logo next to the job's other files and return its local address (or null).
+const localLogo = async (id: string) => {
+  const url = await logoUrl();
+  if (!url) return null;
+  const name = "logo.png";
+  await download(url, path.join(tmpDir(id), name));
+  return localUrl(id, name);
+};
+
 const composeThumb = async (ep: Episode, bgUrl: string) => {
   const dir = tmpDir(ep.id);
   const name = `bg-${Date.now()}`;
   await download(bgUrl, path.join(dir, name));
   const out = path.join(dir, `${name}-thumb.jpg`);
   await renderThumbnail(
-    { image: localUrl(ep.id, name), title: ep.title, verseRef: ep.verseRef, brand: channel.brand },
+    { image: localUrl(ep.id, name), title: ep.title, verseRef: ep.verseRef, brand: channel.brand, logo: await localLogo(ep.id) },
     out,
   );
   return uploadFile(`episodes/${ep.id}/thumb-${Date.now()}.jpg`, out, "image/jpeg", `${fileBase(ep)}.jpg`);
 };
 
+// Without Gemini: three landscape photos from Pexels that match the article's words.
+const pexelsBackgrounds = async (ep: Episode, count: number) => {
+  const picked: string[] = [];
+  const seen = new Set<number>();
+  for (const q of [...thumbQueries(ep.id, ep.title, ep.script), "sunrise golden light", "calm lake morning"]) {
+    if (picked.length >= count) break;
+    const photos = await searchPexelsPhotos(q);
+    const fresh = photos.filter((p) => !seen.has(p.id));
+    // a different photo each time "Buat ulang" is pressed
+    const start = Math.floor(Math.random() * Math.min(5, Math.max(1, fresh.length)));
+    const p = fresh[start] ?? fresh[0];
+    if (!p) continue;
+    seen.add(p.id);
+    picked.push(p.src.large2x || p.src.original);
+  }
+  if (!picked.length) throw new Error("Tidak ada foto Pexels yang cocok untuk thumbnail. Upload gambar latar sendiri.");
+  return picked;
+};
+
 const stepThumbOptions = async (ep: Episode, count = 3) => {
-  if (!ep.imageIdea?.trim()) throw new Error("Kolom 'Ide gambar thumbnail' kosong");
+  if (!env.GEMINI_API_KEY) {
+    const options: { bg: string; url: string }[] = [];
+    for (const bg of await pexelsBackgrounds(ep, count)) options.push({ bg, url: await composeThumb(ep, bg) });
+    // Use the first one right away (you can switch to another, or upload your own, then re-assemble).
+    await ref(ep.id).update({ thumbOptions: options, thumbnail: options[0].url, updatedAt: now() });
+    return;
+  }
+  if (!ep.imageIdea?.trim()) throw new Error("Kolom 'Kata kunci gambar' kosong");
   const results = await Promise.allSettled(Array.from({ length: count }, () => generateImage(ep.imageIdea)));
   const options: { bg: string; url: string }[] = [];
   let firstError: unknown = null;
@@ -244,6 +282,7 @@ export const stepRender = async (id: string) => {
     voice: { src: voice, duration: ep.voice.duration },
     music: musicSrc ? { src: musicSrc, volume: channel.musicVolume } : null,
     thumbnail: thumb,
+    logo: await localLogo(id),
     verse: ep.verse
       ? { ref: ep.verseRef, translation: ep.translation || undefined, text: ep.verseText, start: ep.verse.start, end: ep.verse.end }
       : null,
@@ -324,23 +363,25 @@ export const processEpisode = async (id: string) => {
     ep = await loadEpisode(id);
   }
   if (ep.thumbnail) return stepRender(id);
-  if (!ep.thumbOptions?.length && !env.GEMINI_API_KEY) {
-    // No Gemini: wait for you to upload the thumbnail instead of failing.
-    await ref(id).update({ status: "needs_thumb", step: "Upload thumbnail untuk hari ini", error: null });
-    return;
-  }
   if (!ep.thumbOptions?.length) {
-    await setStep(id, "Membuat pilihan thumbnail…");
+    await setStep(id, "Membuat thumbnail…");
     await stepThumbOptions(ep);
-  } else {
-    await ref(id).update({ status: "needs_thumb", step: null });
+    ep = await loadEpisode(id);
   }
+  // Without Gemini the first thumbnail is chosen automatically, so the video is made straight away.
+  if (ep.thumbnail) return stepRender(id);
+  await ref(id).update({ status: "needs_thumb", step: null });
 };
 
 export const regenerateThumbs = async (id: string) => {
   const ep = await loadEpisode(id);
   await setStep(id, "Membuat pilihan thumbnail baru…");
   await stepThumbOptions(ep);
+  // New options: keep the current thumbnail until you pick another one.
+  const after = await loadEpisode(id);
+  const thumbnail = ep.thumbnail ?? after.thumbnail ?? null;
+  const status = ep.video && ep.thumbnail ? ep.status === "approved" ? "approved" : "review" : thumbnail && after.scenes?.length ? "ready" : "needs_thumb";
+  await ref(id).update({ thumbnail, status, step: null });
 };
 
 export const markError = (id: string, e: unknown) =>

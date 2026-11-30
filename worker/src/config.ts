@@ -78,17 +78,21 @@ export const need = (key: keyof typeof env) => {
   return v as string;
 };
 
-// Everything that makes a video belong to this page. A second page (Fakta Alkitab) gets its own block later.
+// Everything that makes a video belong to this channel.
 export const channel = {
-  id: "3minuteswithgod",
-  brand: "3 Minutes With God",
-  outro: { line1: "See you tomorrow morning.", line2: "God is with you." },
-  musicVolume: 0.14,
-  // Added to every "Ide gambar thumbnail" so all covers look like one family.
+  id: "jawaban",
+  brand: "Jawaban.com",
+  outro: {
+    line1: "Sampai jumpa di renungan berikutnya.",
+    line2: "Tuhan memberkatimu.",
+    line3: "Baca renungan lengkapnya di jawaban.com",
+  },
+  musicVolume: 0.12,
+  // Added to every image idea (only used if a Gemini key is set) so all covers look like one family.
   imageStyle:
-    "Vertical 9:16 photograph. Cinematic, calm and peaceful mood, soft warm golden light, gentle haze, natural colors, shallow depth of field. " +
-    "If a person appears they are small in the frame, seen from behind or as a silhouette, no close-up faces, no visible hands in close-up. " +
-    "Keep the middle of the image fairly simple so a large title can be placed on it. " +
+    "Horizontal 16:9 photograph. Cinematic, calm and hopeful mood, soft natural light, natural colors, shallow depth of field. " +
+    "If a person appears they are on the right side of the frame, seen from behind or as a silhouette, no close-up faces. " +
+    "Keep the left half of the image fairly simple and darker so a large title can be placed on it. " +
     "Absolutely no text, letters, numbers, signs, watermarks or logos. No religious icons, no depictions of Jesus.",
   // Guidance for picking stock footage.
   footageStyle:

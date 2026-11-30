@@ -5,7 +5,7 @@ service firebase.storage {
     function allowed() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['admin@blessingmediaglobal.com'];
+        && request.auth.token.email.lower() in ['bagus.prabangkara@cbn.or.id'];
     }
     match /{allPaths=**} {
       allow read, write: if allowed();

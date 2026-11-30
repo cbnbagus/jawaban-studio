@@ -144,14 +144,14 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
 
   return (
     <div className="page">
-      <a href="#/" className="muted small">← Semua episode</a>
+      <a href="#/" className="muted small">← Semua renungan</a>
       <div className="row between">
         <div>
           <h1>
-            Hari {ep.day}: {ep.title}
+            {ep.title}
           </h1>
           <div className="muted">
-            Tayang {formatDate(ep.publishDate)} · {ep.verseRef} ({ep.translation})
+            Tayang {formatDate(ep.publishDate)} · {ep.verseRef}
           </div>
         </div>
         <div className="right-col">
@@ -172,11 +172,11 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
             <span className="muted small">
               {ep.thumbnail
                 ? "VO → klip video → video langsung dirakit (thumbnail sudah ada)."
-                : "VO → klip video → 3 pilihan thumbnail. Setelah itu kamu pilih thumbnail."}
+                : "VO → klip video → thumbnail otomatis → video dirakit."}
             </span>
           </>
         )}
-        {ep.status === "needs_thumb" && <span>Pilih salah satu thumbnail di bawah. Setelah dipilih, video langsung dirakit.</span>}
+        {ep.status === "needs_thumb" && <span>Pilih salah satu thumbnail di bawah, atau upload gambar latar. Setelah itu video langsung dirakit.</span>}
         {ep.status === "ready" && (
           <button className="primary" onClick={() => run(`/api/episodes/${ep.id}/render`)}>Rakit video</button>
         )}
@@ -196,7 +196,7 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
         )}
         {ep.status === "approved" && (
           <>
-            <span className="green">✓ Disetujui. Jadwal upload otomatis ke Facebook dibuat di Sesi 3.</span>
+            <span className="green">✓ Disetujui. Upload ke YouTube: download video &amp; thumbnail, lalu salin deskripsinya.</span>
             <button className="ghost" onClick={() => approve(false)}>Batalkan persetujuan</button>
           </>
         )}
@@ -219,7 +219,7 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
           )}
           <div className="card">
             <div className="row between">
-              <h2>Caption</h2>
+              <h2>Deskripsi YouTube</h2>
               <button className="ghost small" onClick={() => navigator.clipboard.writeText(ep.caption)}>Salin</button>
             </div>
             <p className="pre">{ep.caption || <span className="muted">(kosong)</span>}</p>
@@ -235,18 +235,15 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
                 {uploading ? "Mengunggah…" : "Upload thumbnail jadi"}
                 <input type="file" accept="image/*" hidden disabled={busy || uploading} onChange={(e) => uploadFinished(e.target.files?.[0])} />
               </label>
-              <label className={`button small ${busy || uploading ? "disabled" : ""}`} title="Gambar tanpa tulisan — judul ditempel otomatis">
+              <label className={`button small ${busy || uploading ? "disabled" : ""}`} title="Foto tanpa tulisan — judul, ayat dan logo ditempel otomatis">
                 Upload gambar latar
                 <input type="file" accept="image/*" hidden disabled={busy || uploading} onChange={(e) => uploadOwn(e.target.files?.[0])} />
               </label>
-              {ep.voice && (
-                <button className="small" disabled={busy} onClick={() => run(`/api/episodes/${ep.id}/thumbnails`)}>
-                  Buat ulang
-                </button>
-              )}
+              <button className="small" disabled={busy} onClick={() => run(`/api/episodes/${ep.id}/thumbnails`)} title="Cari 3 foto lain dari Pexels">
+                Foto lain
+              </button>
             </div>
           </div>
-          <div className="muted small">Ide gambar: {ep.imageIdea}</div>
           {ep.thumbnail && (
             <div className="row gap small" style={{ marginTop: 8 }}>
               {isJpgUrl(ep.thumbnail) ? (
@@ -280,7 +277,7 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
               })}
             </div>
           ) : (
-            <div className="muted small">Belum ada pilihan. Dibuat otomatis saat episode diproses.</div>
+            <div className="muted small">Belum ada thumbnail. Dibuat otomatis saat artikel diproses.</div>
           )}
         </div>
       </div>
@@ -338,8 +335,8 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
         {editing ? (
           <div className="form">
             <p className="gold small">
-              Mengubah script atau teks ayat akan membuat ulang VO; klip video yang sama tetap dipakai dan disesuaikan dengan waktu suara yang baru.
-              Kalau judul diubah dan thumbnail-nya buatanmu sendiri, thumbnail tidak ikut berubah — upload ulang kalau judul di gambarnya perlu diganti.
+              Mengubah teks VO atau teks ayat akan membuat ulang VO; klip video yang sama tetap dipakai dan disesuaikan dengan waktu suara yang baru.
+              Mengubah judul atau ayat akan membuat ulang thumbnail (kecuali thumbnail jadi yang kamu upload sendiri).
             </p>
             {(
               [
@@ -347,9 +344,8 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
                 ["verseRef", "Referensi ayat", false],
                 ["translation", "Terjemahan", false],
                 ["verseText", "Teks ayat", true],
-                ["script", "Script", true],
-                ["caption", "Caption", true],
-                ["imageIdea", "Ide gambar thumbnail", true],
+                ["script", "Teks VO", true],
+                ["caption", "Deskripsi YouTube", true],
               ] as const
             ).map(([k, label, multi]) => (
               <label key={k}>
@@ -361,12 +357,12 @@ export const EpisodeDetail: React.FC<{ id: string }> = ({ id }) => {
                 )}
               </label>
             ))}
-            {!verseInScript(editing.script, editing.verseText) && <div className="gold small">! Teks ayat tidak sama persis dengan di script.</div>}
+            {!verseInScript(editing.script, editing.verseText) && <div className="gold small">! Teks ayat tidak sama persis dengan di teks VO.</div>}
           </div>
         ) : (
           <>
             <div className="small">
-              <b>Ayat:</b> “{ep.verseText}” {verseOk ? <span className="green">✓ ada di script</span> : <span className="gold">! tidak sama dengan script</span>}
+              <b>Ayat:</b> “{ep.verseText}” {verseOk ? <span className="green">✓ ada di teks VO</span> : <span className="gold">! tidak sama dengan teks VO</span>}
               {ep.voice && !ep.verse && <span className="gold"> · kartu ayat tidak dipakai (ayat tidak ditemukan di suara)</span>}
             </div>
             <p className="pre script">{ep.script}</p>

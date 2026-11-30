@@ -4,8 +4,8 @@ REM Dua jendela hitam akan terbuka (worker dan dashboard) - JANGAN ditutup selam
 REM Untuk mematikan: tutup kedua jendela hitam itu.
 
 cd /d "%~dp0"
-start "Worker - 3 Minutes With God (jangan ditutup)" cmd /k "cd /d "%~dp0worker" && npm run dev"
-start "Dashboard - 3 Minutes With God (jangan ditutup)" cmd /k "cd /d "%~dp0dashboard" && npm run dev"
+start "Worker - Jawaban (jangan ditutup)" cmd /k "cd /d "%~dp0worker" && npm run dev"
+start "Dashboard - Jawaban (jangan ditutup)" cmd /k "cd /d "%~dp0dashboard" && npm run dev"
 
 echo Menyalakan studio... browser akan terbuka sebentar lagi.
 timeout /t 10 /nobreak >nul

@@ -22,6 +22,9 @@ const verseTimings = (verseTokens: string[], words: Word[], from: number): (numb
   });
 };
 
+// Landscape: longer verses get a smaller size so they always fit.
+const verseSize = (text: string) => (text.length <= 90 ? 82 : text.length <= 160 ? 70 : text.length <= 260 ? 58 : 50);
+
 export const VerseCard: React.FC<{ verse: NonNullable<Job["verse"]>; words: Word[] }> = ({ verse, words }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -40,12 +43,12 @@ export const VerseCard: React.FC<{ verse: NonNullable<Job["verse"]>; words: Word
   return (
     <AbsoluteFill style={{ opacity }}>
       <AbsoluteFill style={{ backgroundColor: "rgba(10,8,6,0.55)" }} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: 90 }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "90px 220px" }}>
         <div
           style={{
             fontFamily: SERIF,
             fontWeight: 600,
-            fontSize: 46,
+            fontSize: 40,
             letterSpacing: 8,
             color: GOLD,
             textTransform: "uppercase",
@@ -60,8 +63,9 @@ export const VerseCard: React.FC<{ verse: NonNullable<Job["verse"]>; words: Word
             fontFamily: SERIF,
             fontStyle: "italic",
             fontWeight: 600,
-            fontSize: 86,
-            lineHeight: 1.18,
+            fontSize: verseSize(verse.text),
+            lineHeight: 1.22,
+            textWrap: "balance",
             color: "white",
             textAlign: "center",
             textShadow: "0 2px 16px rgba(0,0,0,0.6)",

@@ -10,10 +10,10 @@ import sample from "../public/sample-day1/job.json";
 void fontsReady;
 
 const sampleThumb: ThumbnailProps = {
-  image: "sample-day1/bg.jpg",
-  title: "When You Wake Up Anxious",
-  verseRef: "Psalm 23:4",
-  brand: "3 Minutes With God",
+  image: "sample-day1/thumbnail.jpg",
+  title: "Tetap Bersyukur Walau Tuhan Jawab \"Tidak\" untuk Doamu",
+  verseRef: "1 Tesalonika 5:16-18",
+  brand: "Jawaban.com",
 };
 
 export const RemotionRoot: React.FC = () => (
@@ -21,8 +21,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="Devotional"
       component={Devotional}
-      width={1080}
-      height={1920}
+      width={1920}
+      height={1080}
       fps={FPS}
       durationInFrames={FPS * 60}
       defaultProps={{ job: sample as unknown as Job }}
@@ -30,7 +30,7 @@ export const RemotionRoot: React.FC = () => (
         durationInFrames: Math.ceil(totalSeconds(props.job) * FPS),
       })}
     />
-    <Still id="Thumbnail" component={Thumbnail} width={1080} height={1920} defaultProps={sampleThumb} />
-    <Still id="Picture" component={Picture} width={1080} height={1920} defaultProps={{ image: "sample-day1/thumbnail.jpg" }} />
+    <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} defaultProps={sampleThumb} />
+    <Still id="Picture" component={Picture} width={1280} height={720} defaultProps={{ image: "sample-day1/thumbnail.jpg" }} />
   </>
 );

@@ -1,5 +1,5 @@
 # ==========================================================================================
-#  Pasang Devotional Studio ONLINE (sekali jalan; boleh dijalankan ulang setiap ada update)
+#  Pasang Jawaban Studio ONLINE (sekali jalan; boleh dijalankan ulang setiap ada update)
 #  Cara pakai: klik kanan file ini -> "Run with PowerShell"
 #  Atau di PowerShell, dari folder proyek:  powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 # ==========================================================================================
@@ -9,8 +9,8 @@ $ErrorActionPreference = "Continue"
 Set-Location -Path $PSScriptRoot
 
 $Region  = "asia-southeast2"      # Jakarta
-$Service = "devotional-worker"
-$Queue   = "devotional"
+$Service = "jawaban-worker"
+$Queue   = "jawaban"
 
 function Step($text) { Write-Host ""; Write-Host "==> $text" -ForegroundColor Cyan }
 function Check($what) { if ($LASTEXITCODE -ne 0) { Write-Host "GAGAL di langkah: $what" -ForegroundColor Red; Read-Host "Tekan Enter untuk menutup"; exit 1 } }
@@ -94,12 +94,12 @@ foreach ($k in $work.Keys) {
 $lines += "DASHBOARD_ORIGIN: 'https://$Project.web.app,https://$Project.firebaseapp.com,http://localhost:5173'"
 $lines += "TASKS_QUEUE: 'projects/$Project/locations/$Region/queues/$Queue'"
 $lines += "TASKS_SECRET: '$secret'"
-$lines += "RENDER_CONCURRENCY: '4'"
+$lines += "RENDER_CONCURRENCY: '8'"
 [System.IO.File]::WriteAllLines((Join-Path $PSScriptRoot $cloudFile), [string[]]$lines)   # UTF-8 without BOM
 
 # ---------- 5. Pasang worker di Cloud Run ----------
 Step "Memasang worker online (pertama kali bisa 5-15 menit, tunggu saja)"
-gcloud.cmd run deploy $Service --source . --region $Region --cpu 4 --memory 8Gi --timeout 1800 --concurrency 10 --max-instances 3 --env-vars-file $cloudFile --allow-unauthenticated --quiet
+gcloud.cmd run deploy $Service --source . --region $Region --cpu 8 --memory 16Gi --timeout 1800 --concurrency 10 --max-instances 3 --env-vars-file $cloudFile --allow-unauthenticated --quiet
 Check "pasang worker"
 $Url = (gcloud.cmd run services describe $Service --region $Region --format="value(status.url)"); Check "baca alamat worker"
 Write-Host "Worker online di: $Url" -ForegroundColor Green

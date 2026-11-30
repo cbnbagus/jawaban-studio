@@ -1,11 +1,12 @@
-# Cara menyiapkan dan menjalankan Devotional Studio
+# Cara menyiapkan Jawaban Studio
 
-Untuk sekarang, semuanya jalan di komputermu sendiri:
+Jawaban Studio terdiri dari dua bagian:
 
 - **Dashboard**: halaman web yang kamu buka di browser.
 - **Worker**: "pekerja" yang membuat VO, mencari klip, membuat thumbnail, dan merakit video.
 
-Keduanya harus menyala bersamaan. Menaruhnya online (supaya bisa dibuka dari HP dan jalan walau laptop mati) dikerjakan di Sesi 3.
+Pakai **akun kantor** untuk semuanya: Firebase/Google Cloud dengan email `@cbn.or.id`, dan ElevenLabs milik kantor.
+Setelah langkah 1–4 di bawah, pasang online dengan [DEPLOY.md](DEPLOY.md), supaya kamu cukup membuka alamat web-nya.
 
 ---
 
@@ -92,15 +93,21 @@ Saat video pertama dirakit, Remotion mengunduh Chrome khusus (sekitar 100 MB). I
 
 ## 5. Alur kerja harian
 
-1. Di Claude, buka sheet **"3 Minutes With God — Template Script 40 Hari"**, isi, lalu download sebagai **.xlsx**.
-2. Di dashboard: **Import tabel 40 hari** → pilih file → cek hasilnya (✗ = belum bisa disimpan, ! = peringatan) → **Simpan**.
-3. **Kalau thumbnail sudah kamu buat sendiri:** klik **Upload thumbnail sekaligus** → pilih semua gambarnya → cocokkan tiap gambar dengan judul di sebelahnya → **Simpan**. Nomor hari dibaca dari nama file (misalnya `judul_day_12.jpg` = hari 12). Kalau nomornya salah atau tidak terbaca, ketik nomor yang benar di kotak "Hari". Hari yang sudah punya thumbnail akan langsung dirakit videonya saat diproses, tanpa langkah memilih thumbnail.
-4. Upload 1–3 musik piano pelan di menu **Musik**.
-5. Klik **Proses 7 hari berikutnya**. Worker membuat VO, mencari klip, dan membuat 3 pilihan thumbnail untuk 7 hari, satu per satu.
-6. Hari yang belum punya thumbnail: buka harinya → **Pakai ini** di thumbnail favorit, atau upload gambar sendiri. Setelah itu video langsung dirakit.
-7. Tonton videonya → **Setujui**. Kalau ada klip yang kurang cocok, klik **Ganti** di klip itu, lalu **Rakit ulang**.
+1. **Pengaturan** → upload logo Jawaban (PNG putih, latar transparan). Cukup sekali.
+2. **Musik** → upload 1–3 musik latar yang boleh dipakai di YouTube. Cukup sekali.
+3. **Renungan** → **Tambah artikel**:
+   - isi tanggal tayang dan judul,
+   - tempel isi artikel dari jawaban.com, mulai dari baris ayat,
+   - cek **Ayat** dan **Teks ayat** yang terbaca otomatis,
+   - cek **Teks VO**: angka dan ayat sudah ditulis seperti diucapkan ("1 Tesalonika 5:16-18" → "Satu Tesalonika lima ayat enam belas sampai delapan belas"). Boleh diedit.
+   - klik **Simpan & buat video**.
+4. Worker otomatis membuat VO, mencari klip, membuat thumbnail dari foto Pexels, lalu merakit video.
+5. Buka artikelnya → tonton videonya. Kalau ada yang kurang pas:
+   - klip: **Ganti** di klip itu, lalu **Rakit ulang**,
+   - thumbnail: **Foto lain** atau **Upload gambar latar** (judul, ayat dan logo ditempel otomatis), lalu **Rakit ulang**.
+6. Klik **Setujui**, lalu **Download video** dan **Download thumbnail (JPG)**, dan salin **Deskripsi YouTube** untuk upload ke YouTube.
 
-**Perkiraan waktu:** VO dan klip sekitar 1 menit per hari, thumbnail sekitar 30 detik. Merakit video 2 menit bisa 3–20 menit, tergantung kekuatan komputer. Selama dirakit, komputer jangan sampai tidur.
+**Perkiraan waktu:** artikel sekitar 3–5 menit video. Di server online, merakit satu video biasanya 5–15 menit.
 
 ## Masalah umum
 
@@ -110,5 +117,5 @@ Saat video pertama dirakit, Remotion mengunduh Chrome khusus (sekitar 100 MB). I
 | "Email … tidak diizinkan" | Email login belum ada di `ALLOWED_EMAILS` |
 | "Missing or insufficient permissions" | Email belum ada di Firestore/Storage rules |
 | "ElevenLabs gagal: 401" | API key ElevenLabs salah |
-| "Gemini tidak mengirim gambar" | Ide gambar ditolak filter keamanan Google. Ubah kalimatnya lalu **Buat ulang** |
-| Kartu ayat tidak muncul | Teks ayat tidak sama persis dengan yang diucapkan di script |
+| "Teks VO terlalu panjang" | ElevenLabs maksimal sekitar 9.500 huruf per video. Pendekkan teks VO-nya |
+| Kartu ayat tidak muncul | Teks ayat tidak sama persis dengan yang ada di teks VO |

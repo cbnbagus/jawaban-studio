@@ -30,7 +30,8 @@ export type Episode = {
   verseRef: string;
   translation: string;
   verseText: string;
-  script: string;
+  script: string; // the voice-over text ("Teks VO")
+  article?: string; // the article as pasted
   caption: string;
   imageIdea: string;
   status: Status;

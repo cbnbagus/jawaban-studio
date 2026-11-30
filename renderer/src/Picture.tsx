@@ -3,7 +3,7 @@ import { AbsoluteFill, Img } from "remotion";
 import { asset } from "./assets";
 
 // Just one picture, full frame. The worker renders this as a JPG to turn
-// WEBP/PNG thumbnails into JPG.
+// WEBP/PNG thumbnails into a 1280x720 JPG.
 export type PictureProps = { image: string };
 
 export const Picture: React.FC<PictureProps> = ({ image }) => (

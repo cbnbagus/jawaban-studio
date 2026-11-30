@@ -1,24 +1,29 @@
-// Search words for stock clips WITHOUT Gemini: look at the words in each part of the script.
-// Each rule: words to look for → a few calm search queries (several, so days don't repeat).
+// Search words for stock clips WITHOUT Gemini: look at the (Indonesian) words in each part of
+// the article. Each rule: Indonesian words to look for → a few calm English search queries
+// for Pexels (several, so days don't repeat).
 
 const RULES: { match: RegExp; queries: string[] }[] = [
-  { match: /\b(pray|prayer|praying|amen|lord|jesus)\b/i, queries: ["hands folded prayer light", "person praying sunrise", "candle light quiet room", "kneeling silhouette sunset"] },
-  { match: /\b(anxious|anxiety|worry|worried|fear|afraid|stress|stressed|panic)\b/i, queries: ["rain on window", "person looking out window", "stormy clouds sky", "woman thinking by window"] },
-  { match: /\b(night|3 am|sleep|sleepless|dark|darkness)\b/i, queries: ["night sky stars", "moon night clouds", "dark room window light", "starry sky timelapse"] },
-  { match: /\b(valley|mountain|mountains|hill|hills)\b/i, queries: ["mountain valley mist", "foggy hills morning", "mountain landscape clouds", "valley sunrise aerial"] },
-  { match: /\b(walk|walking|step|steps|path|road|journey)\b/i, queries: ["person walking forest path", "walking on country road", "footsteps sand beach", "hiker walking trail"] },
-  { match: /\b(tired|weary|exhausted|burden|burdened|rest|weak)\b/i, queries: ["person resting bench sunset", "man sitting alone lake", "woman resting eyes closed nature", "quiet afternoon field"] },
-  { match: /\b(storm|storms|wave|waves|sea|ocean|wind)\b/i, queries: ["calm ocean waves", "sea waves sunset", "ocean horizon", "wind grass field"] },
-  { match: /\b(eagle|eagles|wings|soar|fly|bird|birds)\b/i, queries: ["bird flying sky", "eagle soaring", "birds flying sunset", "seagull flying ocean"] },
-  { match: /\b(water|river|stream|rain|thirst|thirsty)\b/i, queries: ["river stream forest", "rain drops leaves", "waterfall nature", "creek flowing rocks"] },
-  { match: /\b(heart|broken|brokenhearted|tears|cry|crying|alone|lonely|hurt|pain)\b/i, queries: ["person sitting alone lake", "woman alone window rain", "lonely bench park", "silhouette sad sunset"] },
-  { match: /\b(strength|strong|courage|brave|afraid not)\b/i, queries: ["mountain peak sunrise", "person standing on cliff", "sunrise over mountains", "lighthouse sea"] },
-  { match: /\b(peace|still|stillness|calm|quiet|silent|silence)\b/i, queries: ["calm lake reflection", "misty lake morning", "still water sunrise", "quiet forest morning"] },
-  { match: /\b(forgive|forgiven|forgiveness|grace|mercy|mercies|love|loved)\b/i, queries: ["soft light through trees", "sun rays forest", "warm sunlight window", "golden hour field"] },
-  { match: /\b(wait|waiting|patient|patience|time|season)\b/i, queries: ["clouds timelapse sky", "sunrise timelapse", "seasons trees", "clock hands slow"] },
-  { match: /\b(phone|email|emails|work|job|bills|busy)\b/i, queries: ["coffee morning window", "person holding coffee cup", "morning routine window light", "desk morning light"] },
-  { match: /\b(hope|future|plans|tomorrow|new|morning|dawn|today)\b/i, queries: ["sunrise golden light", "sunrise over field", "morning light curtains", "dawn sky clouds"] },
-  { match: /\b(friend|friends|family|together|brother|sister)\b/i, queries: ["friends walking sunset silhouette", "family walking beach", "two people talking park", "hands holding sunset"] },
+  { match: /\b(doa|berdoa|doamu|doaku|permohonan|amin|tuhan yesus|bapa)\b/i, queries: ["hands folded prayer light", "person praying sunrise", "candle light quiet room", "kneeling silhouette sunset"] },
+  { match: /\b(syukur|bersyukur|mengucap syukur|terima kasih|sukacita|bersukacita)\b/i, queries: ["golden hour field", "woman smiling sunlight", "sunrise over field", "hands raised sunset"] },
+  { match: /\b(cemas|kecemasan|khawatir|kuatir|takut|ketakutan|gelisah|stres|panik)\b/i, queries: ["rain on window", "person looking out window", "stormy clouds sky", "woman thinking by window"] },
+  { match: /\b(kecewa|kekecewaan|sedih|kesedihan|menangis|air mata|terluka|patah hati|sakit hati|hancur)\b/i, queries: ["person sitting alone lake", "woman alone window rain", "lonely bench park", "silhouette sad sunset"] },
+  { match: /\b(malam|tidur|gelap|kegelapan)\b/i, queries: ["night sky stars", "moon night clouds", "dark room window light", "starry sky timelapse"] },
+  { match: /\b(lembah|gunung|bukit)\b/i, queries: ["mountain valley mist", "foggy hills morning", "mountain landscape clouds", "valley sunrise aerial"] },
+  { match: /\b(jalan|berjalan|langkah|melangkah|perjalanan|menuntun|tuntun)\b/i, queries: ["person walking forest path", "walking on country road", "footsteps sand beach", "hiker walking trail"] },
+  { match: /\b(lelah|letih|capek|beban|memikul|lemah|kelemahan|istirahat)\b/i, queries: ["person resting bench sunset", "man sitting alone lake", "quiet afternoon field", "tired man looking at sea"] },
+  { match: /\b(badai|ombak|gelombang|laut|lautan|angin)\b/i, queries: ["calm ocean waves", "sea waves sunset", "ocean horizon", "wind grass field"] },
+  { match: /\b(rajawali|sayap|terbang|burung)\b/i, queries: ["bird flying sky", "eagle soaring", "birds flying sunset", "seagull flying ocean"] },
+  { match: /\b(air|sungai|hujan|haus|mata air)\b/i, queries: ["river stream forest", "rain drops leaves", "waterfall nature", "creek flowing rocks"] },
+  { match: /\b(pintu|rencana|harapan|berharap|masa depan|impian)\b/i, queries: ["open door light", "sunrise over city", "road to horizon", "person looking at horizon"] },
+  { match: /\b(kuat|kekuatan|teguh|berani|keberanian|iman)\b/i, queries: ["mountain peak sunrise", "person standing on cliff", "sunrise over mountains", "lighthouse sea"] },
+  { match: /\b(damai|damai sejahtera|tenang|ketenangan|diam|hening|sunyi)\b/i, queries: ["calm lake reflection", "misty lake morning", "still water sunrise", "quiet forest morning"] },
+  { match: /\b(kasih|mengasihi|kasih karunia|anugerah|rahmat|ampun|mengampuni|pengampunan)\b/i, queries: ["soft light through trees", "sun rays forest", "warm sunlight window", "hands holding sunset"] },
+  { match: /\b(menunggu|tunggu|sabar|kesabaran|waktu|musim)\b/i, queries: ["clouds timelapse sky", "sunrise timelapse", "seasons trees", "clock hands slow"] },
+  { match: /\b(kerja|pekerjaan|tagihan|sibuk|kantor|uang)\b/i, queries: ["coffee morning window", "person holding coffee cup", "desk morning light", "city morning commute"] },
+  { match: /\b(tahun|akhir tahun|tahun baru|hari|pagi|fajar)\b/i, queries: ["sunrise golden light", "calendar pages", "morning light curtains", "dawn sky clouds"] },
+  { match: /\b(keluarga|teman|sahabat|saudara|bersama|bercerita|mendengarkan)\b/i, queries: ["friends talking sunset", "family walking beach", "two people talking park", "friends coffee conversation"] },
+  { match: /\b(alkitab|firman|ayat|membaca)\b/i, queries: ["open bible light", "reading book by window", "hands holding book", "book pages sunlight"] },
+  { match: /\b(pelindung|perlindungan|pagar|menjaga|aman)\b/i, queries: ["shelter from rain", "lighthouse night", "fence field sunrise", "parent holding child hand"] },
 ];
 
 const GENERAL = [
@@ -47,3 +52,7 @@ export const keywordQueries = (dayKey: string, scenes: string[]): string[] => {
     return q;
   });
 };
+
+// A few photo searches for thumbnail backgrounds, from the title and the start of the article.
+export const thumbQueries = (dayKey: string, title: string, text: string): string[] =>
+  keywordQueries(`${dayKey}-thumb`, [title, text.slice(0, 800), title + " " + text.slice(800, 1600)]);

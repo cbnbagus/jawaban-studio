@@ -16,6 +16,7 @@ export type Job = {
   voice: { src: string; duration: number };
   music: { src: string; volume?: number } | null;
   thumbnail: string; // also used as the opening frame and the end-card background
+  logo?: string | null; // brand logo (PNG), uploaded in the dashboard's Pengaturan
   verse: {
     ref: string;
     translation?: string;
@@ -25,13 +26,13 @@ export type Job = {
   } | null;
   scenes: Scene[];
   words: Word[];
-  outro: { line1: string; line2?: string };
+  outro: { line1: string; line2?: string; line3?: string };
 };
 
 export const FPS = 30;
 export const INTRO_HOLD = 1.1; // seconds the cover image stays fully visible
 export const INTRO_FADE = 0.7;
-export const OUTRO_DURATION = 4; // seconds
+export const OUTRO_DURATION = 5; // seconds
 export const CROSSFADE = 0.5; // seconds between clips
 
 export const outroStart = (job: Job) => {

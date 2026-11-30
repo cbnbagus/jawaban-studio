@@ -7,7 +7,13 @@ const errText = async (res: Response) => `${res.status} ${(await res.text()).sli
 
 /* ---------- ElevenLabs ---------- */
 
+// ElevenLabs takes at most 10,000 characters per request for its multilingual model.
+export const MAX_VO_CHARS = 9500;
+
 export const textToSpeech = async (text: string): Promise<{ audio: Buffer; words: Word[]; duration: number }> => {
+  if (text.length > MAX_VO_CHARS) {
+    throw new Error(`Teks VO terlalu panjang (${text.length} huruf, maksimal ${MAX_VO_CHARS}). Pendekkan teks VO-nya.`);
+  }
   const voice = need("ELEVENLABS_VOICE_ID");
   const res = await fetch(
     `https://api.elevenlabs.io/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_128`,
@@ -42,7 +48,7 @@ export type PexelsVideo = {
 export const searchPexels = async (query: string, page = 1): Promise<PexelsVideo[]> => {
   const u = new URL("https://api.pexels.com/videos/search");
   u.searchParams.set("query", query);
-  u.searchParams.set("orientation", "portrait");
+  u.searchParams.set("orientation", "landscape");
   u.searchParams.set("size", "medium");
   u.searchParams.set("per_page", "40");
   u.searchParams.set("page", String(page));
@@ -52,12 +58,27 @@ export const searchPexels = async (query: string, page = 1): Promise<PexelsVideo
   return data.videos ?? [];
 };
 
-// Best file for a 1080x1920 video: portrait, at least ~1080 tall, not 4K (slower to render).
+// Best file for a 1920x1080 video: landscape, about 1080 tall, not 4K (slower to render).
 export const bestFile = (v: PexelsVideo) => {
-  const files = v.video_files.filter((f) => f.file_type === "video/mp4" && f.height >= f.width && f.height > 0);
+  const files = v.video_files.filter((f) => f.file_type === "video/mp4" && f.width >= f.height && f.height > 0);
   if (!files.length) return null;
-  const score = (f: { height: number }) => (f.height >= 1280 && f.height <= 2160 ? 0 : 1) * 10000 + Math.abs(f.height - 1920);
+  const score = (f: { height: number }) => (f.height >= 720 && f.height <= 1440 ? 0 : 1) * 10000 + Math.abs(f.height - 1080);
   return [...files].sort((a, b) => score(a) - score(b))[0];
+};
+
+// Landscape photos for thumbnail backgrounds.
+export type PexelsPhoto = { id: number; url: string; photographer: string; src: { large2x: string; original: string } };
+
+export const searchPexelsPhotos = async (query: string): Promise<PexelsPhoto[]> => {
+  const u = new URL("https://api.pexels.com/v1/search");
+  u.searchParams.set("query", query);
+  u.searchParams.set("orientation", "landscape");
+  u.searchParams.set("size", "large");
+  u.searchParams.set("per_page", "15");
+  const res = await fetch(u, { headers: { Authorization: need("PEXELS_API_KEY") } });
+  if (!res.ok) throw new Error(`Pexels (foto) gagal: ${await errText(res)}`);
+  const data = (await res.json()) as { photos: PexelsPhoto[] };
+  return data.photos ?? [];
 };
 
 /* ---------- Gemini ---------- */
@@ -68,7 +89,7 @@ const gemini = () => (ai ??= new GoogleGenAI({ apiKey: need("GEMINI_API_KEY") })
 // One short Pexels search per scene, e.g. "rain on window morning".
 export const footageQueries = async (title: string, scenes: string[]): Promise<string[]> => {
   const prompt =
-    `You choose stock footage for a calm, 2-minute Christian daily devotional video titled "${title}".\n` +
+    `You choose stock footage for a calm Christian daily devotional video (Indonesian voice-over) titled "${title}".\n` +
     `For each numbered part of the voice-over below, give ONE short search query (2 to 4 English words) for the Pexels stock video library. ` +
     `Describe something concrete you can SEE that fits the mood of that part. Style: ${channel.footageStyle}. ` +
     `Do not repeat the same query twice. Answer with a JSON array of ${scenes.length} strings, nothing else.\n\n` +
@@ -88,7 +109,7 @@ export const generateImage = async (idea: string): Promise<{ data: Buffer; mime:
   const res = await gemini().models.generateContent({
     model: env.GEMINI_IMAGE_MODEL,
     contents: `${idea}. ${channel.imageStyle}`,
-    config: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "9:16" } },
+    config: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "16:9" } },
   });
   for (const part of res.candidates?.[0]?.content?.parts ?? []) {
     if (part.inlineData?.data) {

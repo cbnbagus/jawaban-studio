@@ -8,7 +8,7 @@ type Page = { words: Word[]; start: number; end: number };
 const clean = (t: string) => t.replace(/["“”]/g, "");
 const endsPhrase = (t: string) => /[.?!,:;…]["”]?$|\.\.\.$/.test(t);
 
-// Group words into short "pages" (max 4 words / ~24 letters), breaking at punctuation and pauses.
+// Landscape (YouTube) subtitles: up to ~2 lines at the bottom, breaking at punctuation and pauses.
 export const buildPages = (words: Word[]): Page[] => {
   const pages: Page[] = [];
   let cur: Word[] = [];
@@ -19,10 +19,11 @@ export const buildPages = (words: Word[]): Page[] => {
   words.forEach((w, i) => {
     const next = words[i + 1];
     const letters = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
-    if (cur.length && letters > 24) flush();
+    if (cur.length && letters > 64) flush();
     cur.push(w);
     const pause = next ? next.start - w.end : 99;
-    if (cur.length >= 4 || endsPhrase(w.text) || pause > 0.4) flush();
+    const strongStop = /[.?!…]["”]?$/.test(w.text);
+    if (cur.length >= 11 || strongStop || pause > 0.5 || (endsPhrase(w.text) && cur.length >= 6)) flush();
   });
   flush();
   // keep each page on screen until the next one starts (max +0.6s)
@@ -48,33 +49,26 @@ export const Captions: React.FC<{ words: Word[]; hideRanges: [number, number][] 
   });
 
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center" }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 90 }}>
       <div
         style={{
-          position: "absolute",
-          top: 1080,
-          width: 900,
+          maxWidth: 1500,
           textAlign: "center",
+          textWrap: "balance",
           fontFamily: TEXT,
           fontWeight: 700,
-          fontSize: 74,
-          lineHeight: 1.22,
+          fontSize: 54,
+          lineHeight: 1.3,
           opacity: appear,
-          translate: `0px ${interpolate(appear, [0, 1], [14, 0])}px`,
-          textShadow: "0 3px 18px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.9)",
+          translate: `0px ${interpolate(appear, [0, 1], [10, 0])}px`,
+          textShadow: "0 3px 16px rgba(0,0,0,0.8), 0 1px 3px rgba(0,0,0,0.9)",
         }}
       >
         {page.words.map((w, i) => {
           const spoken = t >= w.start;
           const active = spoken && t < w.end + 0.05;
           return (
-            <span
-              key={i}
-              style={{
-                color: active ? GOLD : "white",
-                opacity: spoken ? 1 : 0.55,
-              }}
-            >
+            <span key={i} style={{ color: active ? GOLD : "white", opacity: spoken ? 1 : 0.6 }}>
               {clean(w.text)}
               {i < page.words.length - 1 ? " " : ""}
             </span>

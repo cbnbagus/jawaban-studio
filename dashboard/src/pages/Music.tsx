@@ -65,7 +65,7 @@ export const Music: React.FC = () => {
         </label>
       </div>
       <p className="muted small">
-        Pakai musik yang boleh dipakai di video yang dimonetisasi di Facebook dan YouTube, misalnya buatan Eleven Music (paket berbayar ElevenLabs) atau dari layanan berlangganan seperti Epidemic Sound. Musik Meta Sound Collection hanya boleh untuk Facebook/Instagram.
+        Pakai musik yang boleh dipakai di YouTube, misalnya buatan Eleven Music (paket berbayar ElevenLabs), dari layanan berlangganan seperti Epidemic Sound, atau dari YouTube Audio Library kalau videonya hanya diupload ke YouTube.
       </p>
       {err && <div className="note red">{err}</div>}
       {tracks.length === 0 ? (
