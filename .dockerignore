@@ -1,0 +1,21 @@
+# Never put secrets into the server image
+**/.env
+**/.env.*
+!**/.env.example
+**/service-account*.json
+worker/env.cloud.yaml
+
+# Not needed online
+**/node_modules
+.work
+.git
+dashboard
+firebase
+renderer/out
+worker/test-out
+worker/test
+worker/bundle
+renderer/public/sample-day1/clips
+renderer/public/sample-day1/*.m4a
+renderer/public/sample-day1/*.mp3
+*.zip

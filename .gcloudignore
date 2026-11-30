@@ -1,0 +1,22 @@
+# Files NOT uploaded when deploying the worker (gcloud run deploy --source .)
+.gcloudignore
+.git
+.gitignore
+**/node_modules/
+.work/
+dashboard/
+firebase/
+renderer/out/
+worker/test-out/
+worker/test/
+worker/bundle/
+renderer/public/sample-day1/clips/
+renderer/public/sample-day1/*.m4a
+renderer/public/sample-day1/*.mp3
+*.zip
+# secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/service-account*.json
+worker/env.cloud.yaml

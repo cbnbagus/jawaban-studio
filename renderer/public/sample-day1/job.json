@@ -1,0 +1,1596 @@
+{
+ "channel": "3minuteswithgod",
+ "title": "When You Wake Up Anxious",
+ "brand": "3 Minutes With God",
+ "voice": {
+  "src": "sample-day1/voice.m4a",
+  "duration": 124.08
+ },
+ "music": null,
+ "thumbnail": "sample-day1/thumbnail.jpg",
+ "verse": {
+  "ref": "Psalm 23:4",
+  "translation": "NIV",
+  "text": "Even though I walk through the darkest valley, I will fear no evil, for you are with me.",
+  "start": 18.66,
+  "end": 28.61
+ },
+ "scenes": [
+  {
+   "src": "sample-day1/clips/clip1.mp4",
+   "start": 0,
+   "end": 13.2667
+  },
+  {
+   "src": "sample-day1/clips/clip2.mp4",
+   "start": 13.2667,
+   "end": 20.1667
+  },
+  {
+   "src": "sample-day1/clips/clip3.mp4",
+   "start": 20.1667,
+   "end": 45.7333
+  },
+  {
+   "src": "sample-day1/clips/clip4.mp4",
+   "start": 45.7333,
+   "end": 55.7667
+  },
+  {
+   "src": "sample-day1/clips/clip5.mp4",
+   "start": 55.7667,
+   "end": 74.3333
+  },
+  {
+   "src": "sample-day1/clips/clip6.mp4",
+   "start": 74.3333,
+   "end": 101.4
+  },
+  {
+   "src": "sample-day1/clips/clip7.mp4",
+   "start": 101.4,
+   "end": 117.6333
+  },
+  {
+   "src": "sample-day1/clips/clip8.mp4",
+   "start": 117.6333,
+   "end": 124.087
+  }
+ ],
+ "words": [
+  {
+   "text": "Are",
+   "start": 0.0,
+   "end": 0.14
+  },
+  {
+   "text": "you",
+   "start": 0.14,
+   "end": 0.31
+  },
+  {
+   "text": "waking",
+   "start": 0.31,
+   "end": 0.68
+  },
+  {
+   "text": "up",
+   "start": 0.68,
+   "end": 0.85
+  },
+  {
+   "text": "anxious",
+   "start": 0.85,
+   "end": 1.44
+  },
+  {
+   "text": "again",
+   "start": 1.44,
+   "end": 1.75
+  },
+  {
+   "text": "today?",
+   "start": 1.75,
+   "end": 2.17
+  },
+  {
+   "text": "Before",
+   "start": 2.99,
+   "end": 3.34
+  },
+  {
+   "text": "you",
+   "start": 3.34,
+   "end": 3.48
+  },
+  {
+   "text": "check",
+   "start": 3.48,
+   "end": 3.76
+  },
+  {
+   "text": "your",
+   "start": 3.76,
+   "end": 3.85
+  },
+  {
+   "text": "phone...",
+   "start": 3.85,
+   "end": 4.41
+  },
+  {
+   "text": "before",
+   "start": 4.87,
+   "end": 5.27
+  },
+  {
+   "text": "you",
+   "start": 5.27,
+   "end": 5.4
+  },
+  {
+   "text": "check",
+   "start": 5.4,
+   "end": 5.67
+  },
+  {
+   "text": "your",
+   "start": 5.67,
+   "end": 5.81
+  },
+  {
+   "text": "emails...",
+   "start": 5.81,
+   "end": 6.55
+  },
+  {
+   "text": "before",
+   "start": 6.96,
+   "end": 7.36
+  },
+  {
+   "text": "you",
+   "start": 7.36,
+   "end": 7.5
+  },
+  {
+   "text": "start",
+   "start": 7.5,
+   "end": 7.82
+  },
+  {
+   "text": "worrying",
+   "start": 7.82,
+   "end": 8.44
+  },
+  {
+   "text": "about",
+   "start": 8.44,
+   "end": 8.85
+  },
+  {
+   "text": "everything",
+   "start": 8.85,
+   "end": 9.45
+  },
+  {
+   "text": "you",
+   "start": 9.45,
+   "end": 9.57
+  },
+  {
+   "text": "have",
+   "start": 9.57,
+   "end": 9.81
+  },
+  {
+   "text": "to",
+   "start": 9.81,
+   "end": 9.93
+  },
+  {
+   "text": "do...",
+   "start": 9.93,
+   "end": 10.31
+  },
+  {
+   "text": "just",
+   "start": 11.04,
+   "end": 11.34
+  },
+  {
+   "text": "stay",
+   "start": 11.34,
+   "end": 11.7
+  },
+  {
+   "text": "here",
+   "start": 11.7,
+   "end": 11.97
+  },
+  {
+   "text": "with",
+   "start": 11.97,
+   "end": 12.18
+  },
+  {
+   "text": "me",
+   "start": 12.18,
+   "end": 12.56
+  },
+  {
+   "text": "for",
+   "start": 12.56,
+   "end": 12.77
+  },
+  {
+   "text": "3",
+   "start": 12.77,
+   "end": 13.17
+  },
+  {
+   "text": "minutes.",
+   "start": 13.17,
+   "end": 13.68
+  },
+  {
+   "text": "Because",
+   "start": 14.28,
+   "end": 14.59
+  },
+  {
+   "text": "what",
+   "start": 14.59,
+   "end": 14.76
+  },
+  {
+   "text": "I'm",
+   "start": 14.76,
+   "end": 14.9
+  },
+  {
+   "text": "about",
+   "start": 14.9,
+   "end": 15.16
+  },
+  {
+   "text": "to",
+   "start": 15.16,
+   "end": 15.27
+  },
+  {
+   "text": "share",
+   "start": 15.27,
+   "end": 15.83
+  },
+  {
+   "text": "might",
+   "start": 15.98,
+   "end": 16.3
+  },
+  {
+   "text": "change",
+   "start": 16.3,
+   "end": 16.8
+  },
+  {
+   "text": "your",
+   "start": 16.8,
+   "end": 16.94
+  },
+  {
+   "text": "whole",
+   "start": 16.94,
+   "end": 17.41
+  },
+  {
+   "text": "day.",
+   "start": 17.41,
+   "end": 17.82
+  },
+  {
+   "text": "Psalm",
+   "start": 18.66,
+   "end": 19.06
+  },
+  {
+   "text": "23",
+   "start": 19.06,
+   "end": 19.75
+  },
+  {
+   "text": "verse",
+   "start": 19.75,
+   "end": 20.11
+  },
+  {
+   "text": "4",
+   "start": 20.11,
+   "end": 20.47
+  },
+  {
+   "text": "says:",
+   "start": 20.47,
+   "end": 21.0
+  },
+  {
+   "text": "\"Even",
+   "start": 21.63,
+   "end": 21.98
+  },
+  {
+   "text": "though",
+   "start": 21.98,
+   "end": 22.25
+  },
+  {
+   "text": "I",
+   "start": 22.25,
+   "end": 22.31
+  },
+  {
+   "text": "walk",
+   "start": 22.31,
+   "end": 22.75
+  },
+  {
+   "text": "through",
+   "start": 22.75,
+   "end": 22.96
+  },
+  {
+   "text": "the",
+   "start": 22.96,
+   "end": 23.07
+  },
+  {
+   "text": "darkest",
+   "start": 23.07,
+   "end": 23.71
+  },
+  {
+   "text": "valley,",
+   "start": 23.71,
+   "end": 24.2
+  },
+  {
+   "text": "I",
+   "start": 24.51,
+   "end": 24.61
+  },
+  {
+   "text": "will",
+   "start": 24.61,
+   "end": 24.79
+  },
+  {
+   "text": "fear",
+   "start": 24.79,
+   "end": 25.24
+  },
+  {
+   "text": "no",
+   "start": 25.24,
+   "end": 25.64
+  },
+  {
+   "text": "evil,",
+   "start": 25.64,
+   "end": 26.15
+  },
+  {
+   "text": "for",
+   "start": 26.54,
+   "end": 26.73
+  },
+  {
+   "text": "you",
+   "start": 26.73,
+   "end": 27.21
+  },
+  {
+   "text": "are",
+   "start": 27.21,
+   "end": 27.37
+  },
+  {
+   "text": "with",
+   "start": 27.37,
+   "end": 27.7
+  },
+  {
+   "text": "me.\"",
+   "start": 27.7,
+   "end": 28.01
+  },
+  {
+   "text": "David",
+   "start": 28.8,
+   "end": 29.19
+  },
+  {
+   "text": "didn't",
+   "start": 29.19,
+   "end": 29.43
+  },
+  {
+   "text": "write",
+   "start": 29.43,
+   "end": 29.77
+  },
+  {
+   "text": "this",
+   "start": 29.77,
+   "end": 30.08
+  },
+  {
+   "text": "when",
+   "start": 30.08,
+   "end": 30.29
+  },
+  {
+   "text": "life",
+   "start": 30.29,
+   "end": 30.57
+  },
+  {
+   "text": "was",
+   "start": 30.57,
+   "end": 30.78
+  },
+  {
+   "text": "easy.",
+   "start": 30.78,
+   "end": 31.34
+  },
+  {
+   "text": "He",
+   "start": 31.83,
+   "end": 31.99
+  },
+  {
+   "text": "wrote",
+   "start": 31.99,
+   "end": 32.26
+  },
+  {
+   "text": "this",
+   "start": 32.26,
+   "end": 32.62
+  },
+  {
+   "text": "when",
+   "start": 32.62,
+   "end": 32.78
+  },
+  {
+   "text": "he",
+   "start": 32.78,
+   "end": 32.91
+  },
+  {
+   "text": "was",
+   "start": 32.91,
+   "end": 33.1
+  },
+  {
+   "text": "being",
+   "start": 33.1,
+   "end": 33.37
+  },
+  {
+   "text": "hunted.",
+   "start": 33.37,
+   "end": 34.03
+  },
+  {
+   "text": "When",
+   "start": 34.41,
+   "end": 34.51
+  },
+  {
+   "text": "he",
+   "start": 34.51,
+   "end": 34.62
+  },
+  {
+   "text": "was",
+   "start": 34.62,
+   "end": 34.81
+  },
+  {
+   "text": "afraid.",
+   "start": 34.81,
+   "end": 35.54
+  },
+  {
+   "text": "When",
+   "start": 36.08,
+   "end": 36.18
+  },
+  {
+   "text": "he",
+   "start": 36.18,
+   "end": 36.33
+  },
+  {
+   "text": "didn't",
+   "start": 36.33,
+   "end": 36.68
+  },
+  {
+   "text": "know",
+   "start": 36.68,
+   "end": 37.03
+  },
+  {
+   "text": "if",
+   "start": 37.03,
+   "end": 37.16
+  },
+  {
+   "text": "he",
+   "start": 37.16,
+   "end": 37.26
+  },
+  {
+   "text": "would",
+   "start": 37.26,
+   "end": 37.44
+  },
+  {
+   "text": "survive",
+   "start": 37.44,
+   "end": 38.08
+  },
+  {
+   "text": "tomorrow.",
+   "start": 38.08,
+   "end": 38.81
+  },
+  {
+   "text": "And",
+   "start": 39.5,
+   "end": 39.66
+  },
+  {
+   "text": "yet,",
+   "start": 39.66,
+   "end": 40.14
+  },
+  {
+   "text": "he",
+   "start": 40.19,
+   "end": 40.37
+  },
+  {
+   "text": "said...",
+   "start": 40.37,
+   "end": 40.82
+  },
+  {
+   "text": "\"I",
+   "start": 41.31,
+   "end": 41.45
+  },
+  {
+   "text": "will",
+   "start": 41.45,
+   "end": 41.66
+  },
+  {
+   "text": "fear",
+   "start": 41.66,
+   "end": 42.16
+  },
+  {
+   "text": "no",
+   "start": 42.16,
+   "end": 42.65
+  },
+  {
+   "text": "evil.\"",
+   "start": 42.65,
+   "end": 43.15
+  },
+  {
+   "text": "Maybe",
+   "start": 44.07,
+   "end": 44.4
+  },
+  {
+   "text": "your",
+   "start": 44.4,
+   "end": 44.63
+  },
+  {
+   "text": "valley",
+   "start": 44.63,
+   "end": 45.08
+  },
+  {
+   "text": "doesn't",
+   "start": 45.08,
+   "end": 45.44
+  },
+  {
+   "text": "look",
+   "start": 45.44,
+   "end": 45.76
+  },
+  {
+   "text": "like",
+   "start": 45.76,
+   "end": 45.95
+  },
+  {
+   "text": "David's.",
+   "start": 45.95,
+   "end": 46.61
+  },
+  {
+   "text": "Maybe",
+   "start": 47.01,
+   "end": 47.4
+  },
+  {
+   "text": "your",
+   "start": 47.4,
+   "end": 47.63
+  },
+  {
+   "text": "valley",
+   "start": 47.63,
+   "end": 48.14
+  },
+  {
+   "text": "is",
+   "start": 48.14,
+   "end": 48.46
+  },
+  {
+   "text": "waking",
+   "start": 48.46,
+   "end": 48.87
+  },
+  {
+   "text": "up",
+   "start": 48.87,
+   "end": 49.03
+  },
+  {
+   "text": "at",
+   "start": 49.03,
+   "end": 49.11
+  },
+  {
+   "text": "3",
+   "start": 49.11,
+   "end": 49.48
+  },
+  {
+   "text": "AM",
+   "start": 49.48,
+   "end": 49.98
+  },
+  {
+   "text": "and",
+   "start": 49.98,
+   "end": 50.3
+  },
+  {
+   "text": "you",
+   "start": 50.3,
+   "end": 50.4
+  },
+  {
+   "text": "can't",
+   "start": 50.4,
+   "end": 50.72
+  },
+  {
+   "text": "go",
+   "start": 50.72,
+   "end": 50.85
+  },
+  {
+   "text": "back",
+   "start": 50.85,
+   "end": 51.07
+  },
+  {
+   "text": "to",
+   "start": 51.07,
+   "end": 51.19
+  },
+  {
+   "text": "sleep",
+   "start": 51.19,
+   "end": 51.74
+  },
+  {
+   "text": "because",
+   "start": 51.74,
+   "end": 52.1
+  },
+  {
+   "text": "your",
+   "start": 52.1,
+   "end": 52.21
+  },
+  {
+   "text": "mind",
+   "start": 52.21,
+   "end": 52.75
+  },
+  {
+   "text": "won't",
+   "start": 52.75,
+   "end": 53.04
+  },
+  {
+   "text": "stop.",
+   "start": 53.04,
+   "end": 53.72
+  },
+  {
+   "text": "Maybe",
+   "start": 54.45,
+   "end": 54.89
+  },
+  {
+   "text": "it's",
+   "start": 54.89,
+   "end": 55.07
+  },
+  {
+   "text": "the",
+   "start": 55.07,
+   "end": 55.17
+  },
+  {
+   "text": "bills",
+   "start": 55.17,
+   "end": 55.65
+  },
+  {
+   "text": "that",
+   "start": 55.65,
+   "end": 55.77
+  },
+  {
+   "text": "are",
+   "start": 55.77,
+   "end": 55.86
+  },
+  {
+   "text": "due.",
+   "start": 55.86,
+   "end": 56.27
+  },
+  {
+   "text": "The",
+   "start": 56.61,
+   "end": 56.72
+  },
+  {
+   "text": "job",
+   "start": 56.72,
+   "end": 57.22
+  },
+  {
+   "text": "that",
+   "start": 57.22,
+   "end": 57.37
+  },
+  {
+   "text": "is",
+   "start": 57.37,
+   "end": 57.45
+  },
+  {
+   "text": "stressing",
+   "start": 57.45,
+   "end": 57.95
+  },
+  {
+   "text": "you",
+   "start": 57.95,
+   "end": 58.14
+  },
+  {
+   "text": "out.",
+   "start": 58.14,
+   "end": 58.46
+  },
+  {
+   "text": "The",
+   "start": 59.02,
+   "end": 59.12
+  },
+  {
+   "text": "doctor's",
+   "start": 59.12,
+   "end": 59.66
+  },
+  {
+   "text": "report",
+   "start": 59.66,
+   "end": 60.17
+  },
+  {
+   "text": "you",
+   "start": 60.17,
+   "end": 60.28
+  },
+  {
+   "text": "are",
+   "start": 60.28,
+   "end": 60.35
+  },
+  {
+   "text": "still",
+   "start": 60.35,
+   "end": 60.83
+  },
+  {
+   "text": "waiting",
+   "start": 60.83,
+   "end": 61.16
+  },
+  {
+   "text": "for.",
+   "start": 61.16,
+   "end": 61.58
+  },
+  {
+   "text": "I",
+   "start": 62.46,
+   "end": 62.54
+  },
+  {
+   "text": "want",
+   "start": 62.54,
+   "end": 62.86
+  },
+  {
+   "text": "you",
+   "start": 62.86,
+   "end": 62.97
+  },
+  {
+   "text": "to",
+   "start": 62.97,
+   "end": 63.03
+  },
+  {
+   "text": "hear",
+   "start": 63.03,
+   "end": 63.36
+  },
+  {
+   "text": "this:",
+   "start": 63.36,
+   "end": 63.87
+  },
+  {
+   "text": "God",
+   "start": 64.47,
+   "end": 64.78
+  },
+  {
+   "text": "did",
+   "start": 64.78,
+   "end": 64.99
+  },
+  {
+   "text": "not",
+   "start": 64.99,
+   "end": 65.29
+  },
+  {
+   "text": "say",
+   "start": 65.29,
+   "end": 65.69
+  },
+  {
+   "text": "you",
+   "start": 65.69,
+   "end": 65.87
+  },
+  {
+   "text": "would",
+   "start": 65.87,
+   "end": 66.03
+  },
+  {
+   "text": "never",
+   "start": 66.03,
+   "end": 66.48
+  },
+  {
+   "text": "walk",
+   "start": 66.48,
+   "end": 66.82
+  },
+  {
+   "text": "through",
+   "start": 66.82,
+   "end": 67.03
+  },
+  {
+   "text": "the",
+   "start": 67.03,
+   "end": 67.13
+  },
+  {
+   "text": "valley.",
+   "start": 67.13,
+   "end": 67.69
+  },
+  {
+   "text": "He",
+   "start": 68.21,
+   "end": 68.4
+  },
+  {
+   "text": "said",
+   "start": 68.4,
+   "end": 68.88
+  },
+  {
+   "text": "you",
+   "start": 69.02,
+   "end": 69.14
+  },
+  {
+   "text": "would",
+   "start": 69.14,
+   "end": 69.29
+  },
+  {
+   "text": "never",
+   "start": 69.29,
+   "end": 69.65
+  },
+  {
+   "text": "walk",
+   "start": 69.65,
+   "end": 70.0
+  },
+  {
+   "text": "through",
+   "start": 70.0,
+   "end": 70.33
+  },
+  {
+   "text": "it",
+   "start": 70.33,
+   "end": 70.57
+  },
+  {
+   "text": "alone.",
+   "start": 70.57,
+   "end": 71.19
+  },
+  {
+   "text": "Anxiety",
+   "start": 72.12,
+   "end": 72.8
+  },
+  {
+   "text": "tells",
+   "start": 72.8,
+   "end": 73.18
+  },
+  {
+   "text": "you,",
+   "start": 73.18,
+   "end": 73.43
+  },
+  {
+   "text": "\"You're",
+   "start": 73.66,
+   "end": 73.93
+  },
+  {
+   "text": "on",
+   "start": 73.93,
+   "end": 74.06
+  },
+  {
+   "text": "your",
+   "start": 74.06,
+   "end": 74.27
+  },
+  {
+   "text": "own.\"",
+   "start": 74.27,
+   "end": 74.49
+  },
+  {
+   "text": "But",
+   "start": 75.09,
+   "end": 75.25
+  },
+  {
+   "text": "God's",
+   "start": 75.25,
+   "end": 75.68
+  },
+  {
+   "text": "Word",
+   "start": 75.68,
+   "end": 75.98
+  },
+  {
+   "text": "tells",
+   "start": 75.98,
+   "end": 76.34
+  },
+  {
+   "text": "you,",
+   "start": 76.34,
+   "end": 76.63
+  },
+  {
+   "text": "\"I",
+   "start": 76.94,
+   "end": 77.18
+  },
+  {
+   "text": "am",
+   "start": 77.18,
+   "end": 77.58
+  },
+  {
+   "text": "with",
+   "start": 77.58,
+   "end": 77.83
+  },
+  {
+   "text": "you.\"",
+   "start": 77.83,
+   "end": 78.15
+  },
+  {
+   "text": "You",
+   "start": 78.93,
+   "end": 79.07
+  },
+  {
+   "text": "don't",
+   "start": 79.07,
+   "end": 79.28
+  },
+  {
+   "text": "have",
+   "start": 79.28,
+   "end": 79.58
+  },
+  {
+   "text": "to",
+   "start": 79.58,
+   "end": 79.74
+  },
+  {
+   "text": "fix",
+   "start": 79.74,
+   "end": 80.23
+  },
+  {
+   "text": "everything",
+   "start": 80.23,
+   "end": 80.82
+  },
+  {
+   "text": "today.",
+   "start": 80.82,
+   "end": 81.26
+  },
+  {
+   "text": "You",
+   "start": 81.75,
+   "end": 81.86
+  },
+  {
+   "text": "just",
+   "start": 81.86,
+   "end": 82.25
+  },
+  {
+   "text": "have",
+   "start": 82.25,
+   "end": 82.42
+  },
+  {
+   "text": "to",
+   "start": 82.42,
+   "end": 82.53
+  },
+  {
+   "text": "take",
+   "start": 82.53,
+   "end": 82.96
+  },
+  {
+   "text": "one",
+   "start": 82.96,
+   "end": 83.37
+  },
+  {
+   "text": "step.",
+   "start": 83.37,
+   "end": 83.87
+  },
+  {
+   "text": "And",
+   "start": 84.36,
+   "end": 84.51
+  },
+  {
+   "text": "let",
+   "start": 84.51,
+   "end": 84.72
+  },
+  {
+   "text": "Him",
+   "start": 84.72,
+   "end": 85.23
+  },
+  {
+   "text": "walk",
+   "start": 85.23,
+   "end": 85.57
+  },
+  {
+   "text": "with",
+   "start": 85.57,
+   "end": 85.81
+  },
+  {
+   "text": "you",
+   "start": 85.81,
+   "end": 86.04
+  },
+  {
+   "text": "through",
+   "start": 86.04,
+   "end": 86.31
+  },
+  {
+   "text": "this",
+   "start": 86.31,
+   "end": 86.58
+  },
+  {
+   "text": "day.",
+   "start": 86.58,
+   "end": 86.93
+  },
+  {
+   "text": "So",
+   "start": 87.69,
+   "end": 87.87
+  },
+  {
+   "text": "let's",
+   "start": 87.87,
+   "end": 88.12
+  },
+  {
+   "text": "pray.",
+   "start": 88.12,
+   "end": 88.5
+  },
+  {
+   "text": "Lord,",
+   "start": 89.43,
+   "end": 89.87
+  },
+  {
+   "text": "for",
+   "start": 90.22,
+   "end": 90.33
+  },
+  {
+   "text": "the",
+   "start": 90.33,
+   "end": 90.43
+  },
+  {
+   "text": "person",
+   "start": 90.43,
+   "end": 90.88
+  },
+  {
+   "text": "watching",
+   "start": 90.88,
+   "end": 91.36
+  },
+  {
+   "text": "this",
+   "start": 91.36,
+   "end": 91.68
+  },
+  {
+   "text": "who",
+   "start": 91.68,
+   "end": 91.87
+  },
+  {
+   "text": "woke",
+   "start": 91.87,
+   "end": 92.23
+  },
+  {
+   "text": "up",
+   "start": 92.23,
+   "end": 92.52
+  },
+  {
+   "text": "with",
+   "start": 92.52,
+   "end": 92.68
+  },
+  {
+   "text": "a",
+   "start": 92.68,
+   "end": 92.72
+  },
+  {
+   "text": "heavy",
+   "start": 92.72,
+   "end": 93.15
+  },
+  {
+   "text": "heart...",
+   "start": 93.15,
+   "end": 93.62
+  },
+  {
+   "text": "I",
+   "start": 94.47,
+   "end": 94.59
+  },
+  {
+   "text": "pray",
+   "start": 94.59,
+   "end": 94.95
+  },
+  {
+   "text": "You",
+   "start": 94.95,
+   "end": 95.17
+  },
+  {
+   "text": "give",
+   "start": 95.17,
+   "end": 95.37
+  },
+  {
+   "text": "them",
+   "start": 95.37,
+   "end": 95.64
+  },
+  {
+   "text": "peace",
+   "start": 95.64,
+   "end": 96.22
+  },
+  {
+   "text": "that",
+   "start": 96.22,
+   "end": 96.46
+  },
+  {
+   "text": "doesn't",
+   "start": 96.46,
+   "end": 96.79
+  },
+  {
+   "text": "make",
+   "start": 96.79,
+   "end": 97.04
+  },
+  {
+   "text": "sense.",
+   "start": 97.04,
+   "end": 97.58
+  },
+  {
+   "text": "Calm",
+   "start": 98.27,
+   "end": 98.7
+  },
+  {
+   "text": "their",
+   "start": 98.7,
+   "end": 98.83
+  },
+  {
+   "text": "mind.",
+   "start": 98.83,
+   "end": 99.39
+  },
+  {
+   "text": "Slow",
+   "start": 99.78,
+   "end": 100.21
+  },
+  {
+   "text": "down",
+   "start": 100.21,
+   "end": 100.61
+  },
+  {
+   "text": "their",
+   "start": 100.61,
+   "end": 100.74
+  },
+  {
+   "text": "breathing.",
+   "start": 100.74,
+   "end": 101.32
+  },
+  {
+   "text": "Remind",
+   "start": 102.03,
+   "end": 102.49
+  },
+  {
+   "text": "them",
+   "start": 102.49,
+   "end": 102.78
+  },
+  {
+   "text": "that",
+   "start": 102.78,
+   "end": 103.03
+  },
+  {
+   "text": "You",
+   "start": 103.03,
+   "end": 103.49
+  },
+  {
+   "text": "are",
+   "start": 103.49,
+   "end": 103.68
+  },
+  {
+   "text": "near.",
+   "start": 103.68,
+   "end": 104.21
+  },
+  {
+   "text": "Give",
+   "start": 105.03,
+   "end": 105.17
+  },
+  {
+   "text": "them",
+   "start": 105.17,
+   "end": 105.39
+  },
+  {
+   "text": "strength",
+   "start": 105.39,
+   "end": 106.07
+  },
+  {
+   "text": "for",
+   "start": 106.07,
+   "end": 106.29
+  },
+  {
+   "text": "just",
+   "start": 106.29,
+   "end": 106.77
+  },
+  {
+   "text": "today.",
+   "start": 106.77,
+   "end": 107.22
+  },
+  {
+   "text": "Just",
+   "start": 107.76,
+   "end": 108.12
+  },
+  {
+   "text": "this",
+   "start": 108.12,
+   "end": 108.38
+  },
+  {
+   "text": "one",
+   "start": 108.38,
+   "end": 108.86
+  },
+  {
+   "text": "day.",
+   "start": 108.86,
+   "end": 109.23
+  },
+  {
+   "text": "In",
+   "start": 109.93,
+   "end": 110.09
+  },
+  {
+   "text": "Jesus'",
+   "start": 110.09,
+   "end": 110.6
+  },
+  {
+   "text": "name,",
+   "start": 110.6,
+   "end": 111.02
+  },
+  {
+   "text": "Amen.",
+   "start": 111.6,
+   "end": 112.02
+  },
+  {
+   "text": "If",
+   "start": 113.01,
+   "end": 113.17
+  },
+  {
+   "text": "this",
+   "start": 113.17,
+   "end": 113.33
+  },
+  {
+   "text": "spoke",
+   "start": 113.33,
+   "end": 113.65
+  },
+  {
+   "text": "to",
+   "start": 113.65,
+   "end": 113.81
+  },
+  {
+   "text": "you",
+   "start": 113.81,
+   "end": 113.92
+  },
+  {
+   "text": "this",
+   "start": 113.92,
+   "end": 114.14
+  },
+  {
+   "text": "morning,",
+   "start": 114.14,
+   "end": 114.56
+  },
+  {
+   "text": "type",
+   "start": 114.76,
+   "end": 115.25
+  },
+  {
+   "text": "\"Amen\"",
+   "start": 115.25,
+   "end": 115.83
+  },
+  {
+   "text": "in",
+   "start": 115.83,
+   "end": 115.98
+  },
+  {
+   "text": "the",
+   "start": 115.98,
+   "end": 116.05
+  },
+  {
+   "text": "comments.",
+   "start": 116.05,
+   "end": 116.7
+  },
+  {
+   "text": "And",
+   "start": 117.04,
+   "end": 117.18
+  },
+  {
+   "text": "send",
+   "start": 117.18,
+   "end": 117.49
+  },
+  {
+   "text": "this",
+   "start": 117.49,
+   "end": 117.68
+  },
+  {
+   "text": "to",
+   "start": 117.68,
+   "end": 117.79
+  },
+  {
+   "text": "someone",
+   "start": 117.79,
+   "end": 118.23
+  },
+  {
+   "text": "who",
+   "start": 118.23,
+   "end": 118.39
+  },
+  {
+   "text": "woke",
+   "start": 118.39,
+   "end": 118.67
+  },
+  {
+   "text": "up",
+   "start": 118.67,
+   "end": 118.83
+  },
+  {
+   "text": "anxious",
+   "start": 118.83,
+   "end": 119.33
+  },
+  {
+   "text": "today.",
+   "start": 119.33,
+   "end": 119.74
+  },
+  {
+   "text": "I'll",
+   "start": 120.39,
+   "end": 120.5
+  },
+  {
+   "text": "see",
+   "start": 120.5,
+   "end": 120.72
+  },
+  {
+   "text": "you",
+   "start": 120.72,
+   "end": 120.89
+  },
+  {
+   "text": "tomorrow",
+   "start": 120.89,
+   "end": 121.35
+  },
+  {
+   "text": "morning.",
+   "start": 121.35,
+   "end": 121.75
+  },
+  {
+   "text": "God",
+   "start": 122.26,
+   "end": 122.75
+  },
+  {
+   "text": "is",
+   "start": 122.75,
+   "end": 122.97
+  },
+  {
+   "text": "with",
+   "start": 122.97,
+   "end": 123.26
+  },
+  {
+   "text": "you.",
+   "start": 123.26,
+   "end": 123.55
+  }
+ ],
+ "outro": {
+  "line1": "See you tomorrow morning.",
+  "line2": "God is with you."
+ }
+}

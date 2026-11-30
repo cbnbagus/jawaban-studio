@@ -1,0 +1,14 @@
+rules_version = '2';
+// Sama seperti firestore.rules: ganti dengan email Google-mu.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['admin@blessingmediaglobal.com'];
+    }
+    match /{allPaths=**} {
+      allow read, write: if allowed();
+    }
+  }
+}
